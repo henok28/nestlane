@@ -10,3 +10,14 @@ export const sendSuccess = <T>(
     data,
   });
 };
+
+// export const sendFaiure = (
+//   res: Response,
+//   message: string,
+//   statusCode: number = 500,
+// ) => {
+//   res.status(statusCode).json({
+//     success: false,
+//     message,
+//   });
+// };
