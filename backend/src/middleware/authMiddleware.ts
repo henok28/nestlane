@@ -56,7 +56,7 @@ export const protect = async (
       where: { id: decoded.id, isActive: true },
     });
 
-    if (!currentUser || !currentUser.isActive)
+    if (!currentUser)
       return next(
         new AppError(
           "The account that belongs to this user no longer exists",
@@ -80,12 +80,12 @@ export const protect = async (
           ),
         );
       }
-
-      // If all the abouve conditions passed stripping paswrodHash and attackeing it the req
-      const { passwordHash, ...safeUser } = currentUser;
-      req.user = safeUser;
-      next();
     }
+
+    // If all the abouve conditions passed stripping paswrodHash and attackeing it the req
+    const { passwordHash, ...safeUser } = currentUser;
+    req.user = safeUser;
+    next();
   } catch (error) {
     next(error);
   }

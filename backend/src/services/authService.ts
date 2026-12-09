@@ -8,7 +8,7 @@ export interface DecodedToken {
 }
 export class AuthService {
   static verifyToken(token: string): DecodedToken {
-    const secret: string = env.JWT_SECRET || "fallback";
+    const secret: string = env.JWT_SECRET;
     const decoded = jwt.verify(token, secret) as DecodedToken;
     return decoded;
   }
